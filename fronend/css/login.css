@@ -1,0 +1,370 @@
+/* ============================================================
+   css/login.css — Acadule Academic Administration Portal
+   Clean, minimal, academic design with subtle borders,
+   balanced typography, and restrained navy/royal blue palette.
+   ============================================================ */
+
+/* ── Typography & Base ────────────────────────────────────── */
+:root {
+  --acadule-navy: #0f172a;
+  --acadule-navy-light: #1e3a8a;
+  --acadule-blue: #1d4ed8;
+  --acadule-blue-hover: #1e40af;
+  --acadule-bg: #f8fafc;
+  --acadule-card-bg: #ffffff;
+  --acadule-border: #e2e8f0;
+  --acadule-input-border: #cbd5e1;
+  --acadule-text-main: #0f172a;
+  --acadule-text-muted: #64748b;
+  --acadule-radius: 8px;
+}
+
+body.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background-color: var(--acadule-bg);
+  color: var(--acadule-text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Centered Card Wrapper ───────────────────────────────── */
+.login-wrapper {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.login-card {
+  background-color: var(--acadule-card-bg);
+  border: 1px solid var(--acadule-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  padding: 2rem 2.25rem;
+}
+
+/* ── Logo & Header ───────────────────────────────────────── */
+.login-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.login-logo-wrap {
+  width: 42px;
+  height: 42px;
+  background-color: var(--acadule-navy-light);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.login-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--acadule-navy);
+  margin-bottom: 0.25rem;
+}
+
+.login-subtitle {
+  font-size: 0.825rem;
+  color: var(--acadule-text-muted);
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+/* ── Account-Type Selector (Segmented Control) ─────────────── */
+.account-type-toggle {
+  display: flex;
+  background-color: #f1f5f9;
+  border: 1px solid var(--acadule-border);
+  border-radius: var(--acadule-radius);
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.type-btn {
+  flex: 1;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--acadule-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.type-btn:hover:not(.active) {
+  color: var(--acadule-text-main);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.type-btn.active {
+  background-color: #ffffff;
+  color: var(--acadule-navy);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.type-btn i {
+  font-size: 0.85rem;
+}
+
+/* ── Form Controls & Labels ──────────────────────────────── */
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.input-group .form-control {
+  height: 40px;
+  font-size: 0.875rem;
+  border-color: var(--acadule-input-border);
+  color: var(--acadule-text-main);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-group .form-control:focus {
+  border-color: var(--acadule-blue);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+  outline: none;
+}
+
+.input-group .input-group-text {
+  background-color: #f8fafc;
+  border-color: var(--acadule-input-border);
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.input-group:focus-within .input-group-text {
+  border-color: var(--acadule-blue);
+}
+
+.toggle-pw {
+  cursor: pointer;
+  background-color: #f8fafc !important;
+  border-color: var(--acadule-input-border) !important;
+  color: #64748b;
+}
+
+.toggle-pw:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a;
+}
+
+/* ── CAPTCHA Display & Input Row ─────────────────────────── */
+.captcha-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.captcha-display {
+  flex: 0 0 100px;
+  width: 100px;
+  height: 40px;
+  background-color: #f1f5f9;
+  border: 1px solid var(--acadule-input-border);
+  border-radius: 6px;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.captcha-display svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.captcha-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--acadule-navy-light);
+  text-align: center;
+}
+
+.captcha-display.loading .captcha-text {
+  color: #94a3b8;
+}
+
+#refreshCaptcha {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--acadule-input-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+#refreshCaptcha:hover {
+  background-color: #f1f5f9;
+  color: var(--acadule-navy);
+  border-color: #94a3b8;
+}
+
+#captchaInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  font-size: 0.875rem;
+  border: 1px solid var(--acadule-input-border);
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#captchaInput:focus {
+  border-color: var(--acadule-blue);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+  outline: none;
+}
+
+#captchaInput::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.form-control.is-invalid,
+#captchaInput.is-invalid {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+}
+
+/* ── Primary Action Button ───────────────────────────────── */
+.btn-primary-acadule {
+  width: 100%;
+  height: 40px;
+  background-color: var(--acadule-blue);
+  border: 1px solid var(--acadule-blue);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary-acadule:hover:not(:disabled) {
+  background-color: var(--acadule-blue-hover);
+  border-color: var(--acadule-blue-hover);
+  color: #ffffff;
+}
+
+.btn-primary-acadule:active:not(:disabled) {
+  background-color: #172554;
+  border-color: #172554;
+}
+
+.btn-primary-acadule:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ── Links & Secondary Actions ───────────────────────────── */
+.forgot-link {
+  font-size: 0.78rem;
+  color: var(--acadule-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+  color: var(--acadule-blue-hover);
+}
+
+.create-account-link {
+  color: var(--acadule-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.create-account-link:hover {
+  text-decoration: underline;
+  color: var(--acadule-blue-hover);
+}
+
+/* ── Alerts & Error Presentations ────────────────────────── */
+.alert-compact {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.alert-compact.alert-danger {
+  background-color: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #991b1b;
+}
+
+.alert-compact.alert-success {
+  background-color: #f0fdf4;
+  border: 1px solid #dcfce7;
+  color: #166534;
+}
+
+.invalid-msg {
+  font-size: 0.75rem;
+  color: #dc2626;
+  margin-top: 0.25rem;
+}
+
+/* ── Responsive Behavior ─────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem 1.25rem;
+  }
+}

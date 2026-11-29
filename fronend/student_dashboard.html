@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | ACADULE – Academic Timetable Scheduler</title>
+  <meta name="description" content="View your academic schedule, class timetable, and classroom assignments.">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .student-navbar {
+      background: #1e3a8a;
+      border-bottom: 2px solid #2563eb;
+    }
+    .timetable-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .timetable-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .slot-cell {
+      min-width: 130px;
+      height: 80px;
+      vertical-align: middle;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    .slot-cell:hover {
+      background: #f1f5f9;
+    }
+    .slot-badge {
+      display: block;
+      border-radius: 8px;
+      padding: 6px 8px;
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+    }
+    .slot-badge.lab {
+      background: #fdf2f8;
+      border-left-color: #ec4899;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+<!-- STUDENT PORTAL NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark student-navbar px-3 py-2 sticky-top shadow-sm">
+  <div class="container-fluid">
+    <div class="d-flex align-items-center gap-2">
+      <div class="bg-white rounded-3 p-1 d-flex align-items-center justify-content-center" style="width:34px;height:34px;">
+        <i class="fa-solid fa-calendar-days text-primary fs-5"></i>
+      </div>
+      <div>
+        <span class="fs-5 fw-bold text-white tracking-wide">ACADULE</span>
+        <span class="badge bg-primary text-white ms-2" style="font-size: 11px;">Student Portal</span>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <!-- Targeted Class Notifications Dropdown -->
+      <div class="dropdown" id="studentNotifDropdown">
+        <button class="btn btn-sm btn-outline-light position-relative border-0" data-bs-toggle="dropdown" aria-expanded="false" id="studentNotifBellBtn" title="Class Schedule & Substitution Alerts">
+          <i class="fa-regular fa-bell fs-5"></i>
+          <span id="studentNotifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow p-2" id="studentNotifList" style="width: 340px; max-height: 420px; overflow-y: auto;">
+          <li class="d-flex justify-content-between align-items-center px-2 py-1">
+            <h6 class="dropdown-header px-0 text-dark fw-bold mb-0">Class Notices & Proxy Alerts</h6>
+            <span class="badge bg-primary-subtle text-primary border" style="font-size: 10px;" id="studentNotifClassBadge">Your Section</span>
+          </li>
+          <li><hr class="dropdown-divider my-1"></li>
+          <li class="p-2 text-center text-muted small" id="studentNotifEmpty">
+            <i class="fa-solid fa-bell-slash me-1"></i> No substitution notices for your class.
+          </li>
+        </ul>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 p-1 rounded-3" id="studentProfileTrigger" role="button" tabindex="0" title="Click to manage profile, photo & password" style="cursor: pointer; transition: background 0.15s;">
+        <div class="text-white text-end d-none d-sm-block">
+          <div class="fw-semibold small leading-tight" id="studentName">Aarav Sharma</div>
+          <div class="text-white-50" style="font-size: 11px;" id="studentRoll">Roll: 2101920100001</div>
+        </div>
+        <div class="avatar bg-white text-primary rounded-circle fw-bold d-flex align-items-center justify-content-center overflow-hidden shadow-sm" style="width:34px;height:34px;font-size:14px;" id="studentAvatar">
+          S
+        </div>
+        <i class="fa-solid fa-chevron-down text-white-50 ms-1" style="font-size: 10px;"></i>
+      </div>
+      <button class="btn btn-outline-light btn-sm ms-2" id="studentLogoutBtn" title="Logout">
+        <i class="fa-solid fa-arrow-right-from-bracket me-1"></i>
+        <span class="d-none d-sm-inline">Logout</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container py-4">
+
+  <!-- Welcome Banner -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm bg-primary text-white rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%) !important;">
+        <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <span class="badge bg-white text-primary mb-2 fw-semibold px-2 py-1" id="studentInstituteBadge">GL Bajaj Group of Institutions</span>
+            <h2 class="fw-bold mb-1" id="bannerGreeting">Welcome, Student</h2>
+
+            <p class="mb-0 text-white-50">Here is your verified academic timetable schedule for the semester.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-light text-primary fw-semibold shadow-sm" onclick="window.print()">
+              <i class="fa-solid fa-print me-1"></i> Print Schedule
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Class Filter & Selection -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-body p-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-filter text-primary"></i>
+            <span class="fw-semibold small">Select Class / Section:</span>
+            <select class="form-select form-select-sm" id="classSelect" style="max-width: 260px;">
+              <option value="">Loading classes…</option>
+            </select>
+          </div>
+          <div class="small text-muted" id="totalSlotsCount">
+            Loading timetable data…
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Targeted Class Substitution Banner -->
+  <div class="row mb-3 d-none" id="classSubstitutionsRow">
+    <div class="col-12">
+      <div class="alert alert-warning border border-warning-subtle shadow-sm rounded-3 p-3 mb-0" id="classSubstitutionsAlert">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Timetable Table View -->
+  <div class="row">
+    <div class="col-12">
+      <div class="timetable-card shadow-sm">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-white">
+          <h5 class="fw-bold mb-0 text-slate-800" id="timetableTitle">
+            <i class="fa-solid fa-table-cells text-primary me-2"></i>Weekly Class Timetable
+          </h5>
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+            <i class="fa-solid fa-check me-1"></i>Active Schedule
+          </span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered timetable-table mb-0 text-center align-middle" id="timetableGrid">
+            <thead>
+              <tr>
+                <th style="width: 120px;">Day</th>
+                <th>Period 1<br><small class="text-muted fw-normal">09:00 - 10:00</small></th>
+                <th>Period 2<br><small class="text-muted fw-normal">10:00 - 11:00</small></th>
+                <th>Period 3<br><small class="text-muted fw-normal">11:00 - 12:00</small></th>
+                <th>Period 4<br><small class="text-muted fw-normal">12:00 - 01:00</small></th>
+                <th>Period 5<br><small class="text-muted fw-normal">02:00 - 03:00</small></th>
+                <th>Period 6<br><small class="text-muted fw-normal">03:00 - 04:00</small></th>
+              </tr>
+            </thead>
+            <tbody id="timetableBody">
+              <tr>
+                <td colspan="7" class="py-5 text-muted">
+                  <div class="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
+                  Loading schedule…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script>
+  // Auth check & profile recovery
+  const params = new URLSearchParams(window.location.search);
+  let token = params.get("token") || localStorage.getItem("acadule_token");
+  if (token) {
+    try { localStorage.setItem("acadule_token", token); } catch(e) {}
+  }
+  let userParam = params.get("user");
+  let u = null;
+  if (userParam) {
+    try {
+      u = JSON.parse(decodeURIComponent(userParam));
+      sessionStorage.setItem("acadule_user", JSON.stringify(u));
+    } catch(e) {}
+  }
+  if (!u) {
+    try {
+      const rawUser = sessionStorage.getItem("acadule_user");
+      if (rawUser) u = JSON.parse(rawUser);
+    } catch(e) {}
+  }
+
+  // Only redirect if unauthenticated on HTTP servers; keep page accessible on file://
+  if (!token && window.location.protocol !== "file:") {
+    window.location.href = "login.html";
+  }
+
+  if (u) {
+    const sName = document.getElementById("studentName");
+    const bGreeting = document.getElementById("bannerGreeting");
+    const sRoll = document.getElementById("studentRoll");
+    const sAvatar = document.getElementById("studentAvatar");
+    if (sName) sName.textContent = u.full_name || "Student";
+    if (bGreeting) bGreeting.textContent = `Welcome back, ${u.full_name?.split(" ")[0] || "Student"}!`;
+    if (sRoll) sRoll.textContent = `Roll: ${u.roll_number || "GLB-STU"}`;
+    if (sAvatar) sAvatar.textContent = (u.full_name || "S")[0].toUpperCase();
+  }
+
+  // Logout
+  document.getElementById("studentLogoutBtn").addEventListener("click", async () => {
+    try { await Api.logout(); } catch(e) {}
+    localStorage.removeItem("acadule_token");
+    sessionStorage.removeItem("acadule_user");
+    window.location.href = "login.html";
+  });
+
+  // Load classes, substitutions, and timetable
+  const classSelect = document.getElementById("classSelect");
+  const timetableBody = document.getElementById("timetableBody");
+  const totalSlotsCount = document.getElementById("totalSlotsCount");
+  const notifBadge = document.getElementById("studentNotifBadge");
+  const notifList = document.getElementById("studentNotifList");
+  const notifClassBadge = document.getElementById("studentNotifClassBadge");
+  const subBannerRow = document.getElementById("classSubstitutionsRow");
+  const subBannerAlert = document.getElementById("classSubstitutionsAlert");
+
+  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  const PERIODS = [1, 2, 3, 4, 5, 6];
+
+  let allClasses = [];
+  let currentTimetable = [];
+  let currentSubstitutions = [];
+  let currentNotifications = [];
+
+  async function loadData() {
+    try {
+      try {
+        const pref = await Api.getPreferences();
+        if (pref && pref.institute_name) {
+          const badgeEl = document.getElementById("studentInstituteBadge");
+          if (badgeEl) badgeEl.textContent = pref.institute_name;
+        }
+      } catch (e) {}
+
+      allClasses = await Api.getClasses();
+
+      if (!allClasses || allClasses.length === 0) {
+        classSelect.innerHTML = `<option value="">No classes found</option>`;
+        timetableBody.innerHTML = `<tr><td colspan="7" class="py-4 text-muted">No classes configured yet.</td></tr>`;
+        return;
+      }
+
+      // If logged in student has an assigned class_id, auto-select it
+      const studentClassId = u && u.class_id ? u.class_id : null;
+
+      classSelect.innerHTML = allClasses.map((c, i) => {
+        const isSelected = studentClassId ? (c.id === studentClassId) : (i === 0);
+        return `<option value="${c.id}" ${isSelected ? "selected" : ""}>${c.course || c.name || "Class"} - Sem ${c.semester || ""} (${c.section || "A"})</option>`;
+      }).join("");
+
+      // Fetch timetable and substitutions in parallel
+      [currentTimetable, currentSubstitutions] = await Promise.all([
+        Api.getTimetable().catch(() => []),
+        (Api.substitutions ? Api.substitutions.getSubstitutions() : Promise.resolve([])).catch(() => [])
+      ]);
+
+      await refreshClassView(classSelect.value);
+
+    } catch (err) {
+      console.error(err);
+      timetableBody.innerHTML = `<tr><td colspan="7" class="py-4 text-danger">Failed to load schedule. Make sure backend is running.</td></tr>`;
+    }
+  }
+
+  async function refreshClassView(classId) {
+    const cid = parseInt(classId, 10);
+    const selClass = allClasses.find(c => c.id === cid);
+    if (notifClassBadge && selClass) {
+      notifClassBadge.textContent = `${selClass.course || selClass.name} Sec-${selClass.section || "A"}`;
+    }
+
+    // Load TARGETED notifications strictly scoped to this class
+    try {
+      if (Api.substitutions) {
+        currentNotifications = await Api.substitutions.getNotifications(cid, "student");
+      } else {
+        currentNotifications = [];
+      }
+      renderStudentNotifications(currentNotifications);
+    } catch (e) {
+      console.warn("Could not load class notifications:", e);
+    }
+
+    renderTimetable(cid);
+  }
+
+  function renderStudentNotifications(notifs) {
+    if (!notifBadge || !notifList) return;
+    const unread = (notifs || []).filter(n => !n.is_read);
+
+    if (unread.length > 0) {
+      notifBadge.textContent = unread.length;
+      notifBadge.classList.remove("d-none");
+    } else {
+      notifBadge.textContent = "0";
+      notifBadge.classList.add("d-none");
+    }
+
+    let itemsHtml = `
+      <li class="d-flex justify-content-between align-items-center px-2 py-1">
+        <h6 class="dropdown-header px-0 text-dark fw-bold mb-0">Class Notices & Proxy Alerts</h6>
+        <span class="badge bg-primary text-white" style="font-size: 10px;">${unread.length} New</span>
+      </li>
+      <li><hr class="dropdown-divider my-1"></li>
+    `;
+
+    if (!notifs || notifs.length === 0) {
+      itemsHtml += `
+        <li class="p-3 text-center text-muted small">
+          <i class="fa-solid fa-bell-slash d-block fs-4 mb-2 text-secondary"></i>
+          No substitution alerts for your class. All regular faculty are on schedule.
+        </li>
+      `;
+    } else {
+      notifs.forEach(n => {
+        itemsHtml += `
+          <li class="p-2 border-bottom ${n.is_read ? 'opacity-75' : 'bg-light rounded'}">
+            <div class="d-flex gap-2 align-items-start">
+              <i class="fa-solid fa-user-clock text-warning mt-1 flex-shrink-0 fs-6"></i>
+              <div class="flex-grow-1">
+                <div class="fw-semibold small text-dark">${n.title}</div>
+                <div class="text-secondary" style="font-size: 11px;">${n.message}</div>
+                <div class="d-flex justify-content-between align-items-center mt-1">
+                  <span class="badge bg-warning-subtle text-dark border border-warning-subtle" style="font-size: 9px;">
+                    <i class="fa-solid fa-lock me-1"></i>Class Section Only
+                  </span>
+                  <span class="text-muted" style="font-size: 9px;">${n.date || "Today"}</span>
+                </div>
+              </div>
+            </div>
+          </li>
+        `;
+      });
+    }
+
+    notifList.innerHTML = itemsHtml;
+  }
+
+  function renderTimetable(classId) {
+    const cid = parseInt(classId, 10);
+    const filtered = currentTimetable.filter(e => e.classId === cid || e.class_id === cid);
+    const classSubs = (currentSubstitutions || []).filter(s => s.class_id === cid && s.status === "active");
+
+    totalSlotsCount.textContent = `Showing ${filtered.length} scheduled lectures this week`;
+
+    // Render substitution top alert banner if any substitutions exist for this class
+    if (classSubs.length > 0) {
+      subBannerRow.classList.remove("d-none");
+      subBannerAlert.innerHTML = `
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <i class="fa-solid fa-triangle-exclamation text-warning fs-5"></i>
+          <strong class="text-dark">Faculty Leave & Proxy Substitution Notice for Your Class</strong>
+          <span class="badge bg-warning text-dark ms-auto">${classSubs.length} Proxy Assigned</span>
+        </div>
+        <div class="small text-secondary ps-4">
+          ${classSubs.map(s => `
+            <div>
+              &bull; <strong>${s.day} (${s.start_time || 'Period ' + s.period_number})</strong>: 
+              ${s.original_teacher_name} is on leave. 
+              <strong>${s.substitute_teacher_name}</strong> will conduct ${s.subject_name} (${s.subject_code}) in Room ${s.room_number}.
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      subBannerRow.classList.add("d-none");
+    }
+
+    // Map: day -> period -> entry
+    const map = {};
+    DAYS.forEach(d => { map[d] = {}; });
+    filtered.forEach(e => {
+      const day = e.day;
+      const period = e.period;
+      if (map[day]) {
+        map[day][period] = e;
+      }
+    });
+
+    let html = "";
+    DAYS.forEach(day => {
+      html += `<tr><td class="fw-bold bg-light text-slate-700">${day}</td>`;
+      PERIODS.forEach(p => {
+        const entry = map[day]?.[p];
+        if (entry) {
+          const isLab = entry.subjectName?.toLowerCase().includes("lab") || entry.roomName?.toLowerCase().includes("lab");
+
+          // Check if there is an active substitution for this slot
+          const sub = classSubs.find(s =>
+            (s.timetable_entry_id && s.timetable_entry_id === entry.id) ||
+            (s.day === day && (s.period_number === p || s.period_id === p))
+          );
+
+          if (sub) {
+            // Render PROXY substitute card
+            html += `
+              <td class="slot-cell">
+                <div class="slot-badge border border-warning" style="background:#fffbeb; border-left: 4px solid #f59e0b !important;">
+                  <div class="fw-bold text-slate-800">${entry.subjectName || entry.subject_name || "Lecture"}</div>
+                  <div class="small text-decoration-line-through text-danger" style="font-size:10px;" title="Original teacher on leave">
+                    <i class="fa-solid fa-user-xmark me-1"></i>${sub.original_teacher_name || entry.teacherName}
+                  </div>
+                  <div class="small fw-bold text-dark mt-1 px-1 py-0.5 rounded bg-warning-subtle" style="font-size:11px;" title="Assigned Proxy Faculty (Max 2 lectures/day in this class)">
+                    <i class="fa-solid fa-user-clock text-warning me-1"></i>Proxy: ${sub.substitute_teacher_name}
+                  </div>
+                  <div class="small text-primary mt-1" style="font-size:10px;">
+                    <i class="fa-solid fa-door-open me-1"></i>Room ${sub.room_number || entry.roomName || "101"}
+                  </div>
+                </div>
+              </td>
+            `;
+          } else {
+            // Normal slot
+            html += `
+              <td class="slot-cell">
+                <div class="slot-badge ${isLab ? 'lab' : ''}">
+                  <div class="fw-bold text-slate-800">${entry.subjectName || entry.subject_name || "Lecture"}</div>
+                  <div class="small text-muted" style="font-size:11px;">
+                    <i class="fa-solid fa-chalkboard-user me-1"></i>${entry.teacherName || entry.teacher_name || "Faculty"}
+                  </div>
+                  <div class="small text-primary" style="font-size:10px;">
+                    <i class="fa-solid fa-door-open me-1"></i>${entry.roomName || entry.room_name || "Room"}
+                  </div>
+                </div>
+              </td>
+            `;
+          }
+        } else {
+          html += `<td class="slot-cell text-muted small"><span class="text-slate-300">—</span></td>`;
+        }
+      });
+      html += `</tr>`;
+    });
+
+    timetableBody.innerHTML = html;
+  }
+
+  classSelect.addEventListener("change", (e) => {
+    refreshClassView(e.target.value);
+  });
+
+  loadData();
+</script>
+<script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | ACADULE – Automated Academic Timetable Scheduler</title>
+  <meta name="description" content="Register for an ACADULE account for students and faculty.">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Shared + Login CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="login-page">
+
+<div class="register-wrapper">
+  <div class="card login-card shadow-lg border-0 my-4">
+    <div class="card-body p-4 p-sm-5">
+
+      <!-- Brand Header -->
+      <div class="text-center mb-4">
+        <div class="login-icon-wrap mb-3">
+          <i class="fa-solid fa-calendar-days fa-2x text-white"></i>
+        </div>
+        <h1 class="h3 fw-bold mb-1 text-slate-900">Join ACADULE</h1>
+        <p class="text-muted small mb-0">Create your academic account to view and manage timetables.</p>
+      </div>
+
+      <!-- Account-Type Selector -->
+      <div class="mb-4">
+        <label class="form-label d-block text-center small text-muted mb-2">I am registering as</label>
+        <div class="account-type-toggle" role="tablist" aria-label="Account Type">
+          <button
+            type="button"
+            class="type-btn active"
+            id="regTypeStudent"
+            data-type="student"
+            role="tab"
+            aria-selected="true"
+          >
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Student</span>
+          </button>
+          <button
+            type="button"
+            class="type-btn"
+            id="regTypeFaculty"
+            data-type="faculty"
+            role="tab"
+            aria-selected="false"
+          >
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Faculty</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global register alert -->
+      <div class="alert alert-danger py-2 px-3 small d-none" id="registerError" role="alert">
+        <i class="fa-solid fa-circle-xmark me-1"></i>
+        <span id="registerErrorMsg"></span>
+      </div>
+
+      <!-- Register Form -->
+      <form id="registerForm" novalidate autocomplete="off">
+        <input type="hidden" id="regAccountType" name="account_type" value="student">
+
+        <!-- Full Name -->
+        <div class="mb-3">
+          <label for="regFullName" class="form-label">Full Name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+            <input
+              type="text"
+              class="form-control"
+              id="regFullName"
+              name="full_name"
+              placeholder="e.g. Aarav Sharma"
+              required
+            >
+          </div>
+          <div class="invalid-msg small text-danger mt-1 d-none" id="fullNameError">
+            Full name is required.
+          </div>
+        </div>
+
+        <!-- Student Roll Number (visible when Student selected) -->
+        <div class="mb-3" id="rollNumberGroup">
+          <label for="regRollNumber" class="form-label">University Roll Number</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa-solid fa-id-card"></i></span>
+            <input
+              type="text"
+              class="form-control text-uppercase"
+              id="regRollNumber"
+              name="roll_number"
+              placeholder="e.g. 2101920100001"
+            >
+          </div>
+          <div class="invalid-msg small text-danger mt-1 d-none" id="rollNumberError">
+            Roll number is required for students.
+          </div>
+        </div>
+
+        <!-- Faculty Employee ID (visible when Faculty selected) -->
+        <div class="mb-3 d-none" id="employeeIdGroup">
+          <label for="regEmployeeId" class="form-label">Faculty Employee ID</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa-solid fa-id-badge"></i></span>
+            <input
+              type="text"
+              class="form-control text-uppercase"
+              id="regEmployeeId"
+              name="employee_id"
+              placeholder="e.g. FAC001"
+            >
+          </div>
+          <div class="invalid-msg small text-danger mt-1 d-none" id="employeeIdError">
+            Employee ID is required for faculty.
+          </div>
+        </div>
+
+        <!-- College Email -->
+        <div class="mb-3">
+          <label for="regEmail" class="form-label">College Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+            <input
+              type="email"
+              class="form-control"
+              id="regEmail"
+              name="email"
+              placeholder="e.g. username@glbajajgroup.org"
+              required
+            >
+          </div>
+          <div class="form-text small text-muted" style="font-size:11px;">
+            Must end with <code>@glbajajgroup.org</code>
+          </div>
+          <div class="invalid-msg small text-danger mt-1 d-none" id="regEmailError">
+            Please enter a valid @glbajajgroup.org college email.
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="regPassword" class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+            <input
+              type="password"
+              class="form-control"
+              id="regPassword"
+              name="password"
+              placeholder="Minimum 8 characters"
+              required
+            >
+            <button type="button" class="input-group-text toggle-pw" id="regTogglePw">
+              <i class="fa-regular fa-eye text-muted small" id="regTogglePwIcon"></i>
+            </button>
+          </div>
+          <!-- Password strength bar -->
+          <div class="password-strength-bar">
+            <div class="password-strength-fill" id="strengthFill"></div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-1">
+            <span class="small text-muted" style="font-size: 11px;" id="strengthText">Min. 8 characters</span>
+            <span class="small text-danger d-none" id="regPasswordError">At least 8 characters required.</span>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-4">
+          <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa-solid fa-shield-halved"></i></span>
+            <input
+              type="password"
+              class="form-control"
+              id="regConfirmPassword"
+              name="confirm_password"
+              placeholder="Re-enter password"
+              required
+            >
+            <button type="button" class="input-group-text toggle-pw" id="regToggleConfirmPw">
+              <i class="fa-regular fa-eye text-muted small" id="regToggleConfirmPwIcon"></i>
+            </button>
+          </div>
+          <div class="invalid-msg small text-danger mt-1 d-none" id="confirmPasswordError">
+            Passwords do not match.
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="btn btn-primary-acadule w-100 py-2 fw-semibold"
+          id="registerBtn"
+        >
+          <span id="registerBtnText"><i class="fa-solid fa-user-plus me-2"></i>Create Account</span>
+          <span id="registerBtnSpinner" class="d-none">
+            <span class="spinner-border spinner-border-sm me-2"></span>Creating Account…
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Already have an account? -->
+      <div class="text-center mt-4 pt-2 border-top">
+        <p class="small text-muted mb-0">
+          Already registered?
+          <a href="login.html" class="fw-semibold text-primary text-decoration-none ms-1">
+            Sign In Here
+          </a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Shared API layer -->
+<script src="js/api.js"></script>
+<script src="js/register.js"></script>
+
+</body>
+</html>

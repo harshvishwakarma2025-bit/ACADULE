@@ -1,0 +1,2 @@
+.\.venv\Scripts\python.exe backend\app.py
+.\.venv\Scripts\python.exe -m http.server 8000 --directory fronend
